@@ -54,6 +54,14 @@ for r in d['records']:
 d=load('dogfood-totw.json')
 for r in d['records']:
     add('Taste of the Wild',r['product_name'].replace(' Canine Recipe',''),r['kcal_per_kg'],r['kcal_per_cup'],r['url'],d['checked'])
+d=load('dogfood-nutrisource.json')
+for r in d['records']:
+    t=re.sub(r'^BUY\s+','',r['product_name']); t=re.split(r'\s+[|\u2013]\s+|\s*\|',t)[0].strip()
+    if not re.search(r'dog|puppy',r['product_name'],re.I) or re.search(r'\bcat\b|kitten|freeze',r['product_name'],re.I): continue
+    line='PureVita' if 'PureVita' in r['product_name'] else ('NutriSource Choice' if 'Choice' in r['product_name'] else 'NutriSource')
+    n=re.sub(r'\s*(Healthy |Affordable )?Dog Food$','',t); n=re.sub(r'\s*Healthy$','',n)
+    if r['url'].endswith('weight-management-chicken-and-rice-dog-food'): n='Weight Management Chicken & Rice'
+    add('NutriSource',f'{line}: {n}' if line!='NutriSource' else n,r['kcal_per_kg'],r['kcal_per_cup'],r['url'],d['checked'])
 out.sort(key=lambda r:(r['brand'],r['name']))
 json.dump(out,open('foods.json','w'),separators=(',',':'),ensure_ascii=False)
 from collections import Counter;print(len(out),Counter(r['brand'] for r in out))
