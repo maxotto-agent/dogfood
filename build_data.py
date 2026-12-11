@@ -62,6 +62,13 @@ for r in d['records']:
     n=re.sub(r'\s*(Healthy |Affordable )?Dog Food$','',t); n=re.sub(r'\s*Healthy$','',n)
     if r['url'].endswith('weight-management-chicken-and-rice-dog-food'): n='Weight Management Chicken & Rice'
     add('NutriSource',f'{line}: {n}' if line!='NutriSource' else n,r['kcal_per_kg'],r['kcal_per_cup'],r['url'],d['checked'])
+d=load('dogfood-fromm2.json')
+have={r['url'] for r in out}
+for r in d['records']:
+    if re.search(r'\bcats?\b|kitten',r['product_name'],re.I) or r['url'] in have: continue
+    n=r['product_name'].split(' | ')[0]
+    n=re.sub(r'^Fromm( Family)?\s+','',n); n=re.sub(r'\s*(Dry )?(Dog )?Food( for Dogs)?$','',n).strip()
+    add('Fromm',n,r['kcal_per_kg'],r['kcal_per_cup'],r['url'],d['checked'])
 out.sort(key=lambda r:(r['brand'],r['name']))
 json.dump(out,open('foods.json','w'),separators=(',',':'),ensure_ascii=False)
 from collections import Counter;print(len(out),Counter(r['brand'] for r in out))
