@@ -47,6 +47,13 @@ import html
 for r in d['records']:
     if '/canada/' in r['url']: continue
     add('Merrick',html.unescape(r['product_name']),r['kcal_per_kg'],r['kcal_per_cup'],r['url'],d['checked'])
+d=load('dogfood-merrick2.json')
+have={r['url'] for r in out}
+for r in d['records']:
+    if r['url'] in have: continue
+    n=r['product_name'].split(' | ')[0]
+    n=re.sub(r'\s*Dry Dog Food$|\s*Dog Food$','',n).strip()
+    add('Merrick',html.unescape(n),r['kcal_per_kg'],r['kcal_per_cup'],r['url'],d['checked'])
 d=load('dogfood-acana.json')
 for r in d['records']:
     n=re.sub(r'\s+Dry Dog Food.*$','',r['product_name']).replace('Dog Food for Healthy Dogs','').strip()
