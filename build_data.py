@@ -69,6 +69,11 @@ for r in d['records']:
     n=re.sub(r'\s*(Healthy |Affordable )?Dog Food$','',t); n=re.sub(r'\s*Healthy$','',n)
     if r['url'].endswith('weight-management-chicken-and-rice-dog-food'): n='Weight Management Chicken & Rice'
     add('NutriSource',f'{line}: {n}' if line!='NutriSource' else n,r['kcal_per_kg'],r['kcal_per_cup'],r['url'],d['checked'])
+d=load('dogfood-openfarm.json')
+for r in d['records']:
+    n=re.split(r'\s+[|\u2013-]\s+',r['product_name'])[0].replace('\u2122','').strip()
+    n=re.sub(r'^Nutrient-Rich\s+','',n); n=re.sub(r'\s*(Dry )?(Dog Food|Dog Kibble)\b','',n).strip()
+    add('Open Farm',n,r['kcal_per_kg'],r['kcal_per_cup'],r['url'],d['checked'])
 d=load('dogfood-fromm2.json')
 have={r['url'] for r in out}
 for r in d['records']:
